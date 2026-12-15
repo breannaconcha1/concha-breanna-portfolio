@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="A personal portfolio website.">
+  <title>Personal Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js?v=3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-nav-wrap" aria-label="Main navigation">
+      <a class="wordmark" id="brand-name" href="#hero-section" aria-label="Home"></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+        <span class="menu-toggle-lines" aria-hidden="true"></span>
+      </button>
+      <div class="site-nav" id="primary-navigation">
+        <a href="#about-section">About</a>
+        <a href="#skills-section">Skills</a>
+        <a href="#projects-section">Projects</a>
+        <a href="#education-section">Education</a>
+        <a href="#contact-section">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme"><span aria-hidden="true">◐</span></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content">
+    <p class="status-message" id="loading-state" role="status" aria-live="polite">Loading portfolio…</p>
+    <div class="error-message" id="error-state" role="alert" hidden><p>We couldn’t load the portfolio right now. Check that the site is served over HTTP and try refreshing.</p></div>
+    <section class="hero-section page-section" id="hero-section" aria-label="Introduction"></section>
+    <section class="page-section about-section" id="about-section" aria-label="About"></section>
+    <section class="page-section skills-section" id="skills-section" aria-label="Skills"><div class="section-heading" id="skills-heading"></div><div class="skills-grid" id="skills-container"></div></section>
+    <section class="page-section projects-section" id="projects-section" aria-label="Projects">
+      <div class="section-heading" id="projects-heading"></div><div class="project-tools" id="project-tools"></div>
+      <div class="project-filters" id="project-filters" aria-label="Filter projects"></div><div class="projects-grid" id="projects-container" aria-live="polite"></div>
+      <p class="empty-results" id="empty-results" hidden>No projects match those filters. Try another search.</p>
+    </section>
+    <section class="page-section education-section" id="education-section" aria-label="Education"><div class="section-heading" id="education-heading"></div><div class="education-list" id="education-container"></div></section>
+    <section class="page-section contact-section" id="contact-section" aria-label="Contact"><div id="contact-container"></div></section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner" id="footer-content"></div></footer>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</body>
+</html>

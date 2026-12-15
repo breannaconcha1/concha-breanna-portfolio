@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="A private, client-side recipe and meal planner">
+  <title>Recipe & Meal Planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Recipe and Meal Planner home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Recipe &amp; Meal Planner</span>
+      </a>
+      <nav class="header-actions" aria-label="Application actions">
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme">Theme</button>
+        <button id="export-button" class="secondary-button" type="button">Export JSON</button>
+        <button id="import-button" class="secondary-button" type="button">Import JSON</button>
+        <button id="clear-button" class="danger-button" type="button">Clear All Data</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Your private kitchen notebook</p>
+        <h1 id="hero-title">Plan meals. Cook confidently.</h1>
+        <p>Recipes, weekly planning, and grocery lists stay on this device.</p>
+      </div>
+      <button id="add-recipe-button" class="primary-button" type="button">Add New Recipe</button>
+    </section>
+
+    <section class="panel" aria-labelledby="recipes-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Recipe book</p>
+          <h2 id="recipes-heading">My Recipes</h2>
+        </div>
+        <span id="recipe-count" class="count-badge" aria-live="polite"></span>
+      </div>
+
+      <div class="recipe-toolbar">
+        <label class="search-field">
+          <span class="sr-only">Search recipes</span>
+          <input id="recipe-search" type="search" placeholder="Search titles and ingredients..." autocomplete="off">
+        </label>
+        <div id="category-filters" class="filter-pills" aria-label="Filter recipes by category">
+          <button class="filter-pill is-active" type="button" data-category="All" aria-pressed="true">All</button>
+          <button class="filter-pill" type="button" data-category="Breakfast" aria-pressed="false">Breakfast</button>
+          <button class="filter-pill" type="button" data-category="Lunch" aria-pressed="false">Lunch</button>
+          <button class="filter-pill" type="button" data-category="Dinner" aria-pressed="false">Dinner</button>
+          <button class="filter-pill" type="button" data-category="Dessert" aria-pressed="false">Dessert</button>
+          <button class="filter-pill" type="button" data-category="Snack" aria-pressed="false">Snack</button>
+        </div>
+      </div>
+
+      <div id="recipe-grid" class="recipe-grid"></div>
+      <div id="recipe-empty" class="empty-state" hidden>
+        <h3>No recipes found</h3>
+        <p>Try another search or add a new recipe.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="planner-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Weekly plan</p>
+          <h2 id="planner-heading">Meal Planner</h2>
+        </div>
+        <button id="generate-list-button" class="primary-button" type="button">Generate Grocery List</button>
+      </div>
+      <div class="planner-scroll">
+        <table class="planner-table">
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Breakfast</th>
+              <th scope="col">Lunch</th>
+              <th scope="col">Dinner</th>
+            </tr>
+          </thead>
+          <tbody id="planner-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="grocery-section" class="panel" aria-labelledby="grocery-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">From this week's plan</p>
+          <h2 id="grocery-heading">Grocery List</h2>
+        </div>
+        <button id="clear-checks-button" class="secondary-button" type="button">Clear Checks</button>
+      </div>
+      <div id="grocery-list" class="grocery-list"></div>
+      <div id="grocery-empty" class="empty-state" hidden>
+        <h3>Your grocery list is empty</h3>
+        <p>Assign recipes to the planner and generate the list again.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Private by design. Your data never leaves this browser.</p>
+  </footer>
+
+  <div id="recipe-form-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="recipe-form-title" hidden>
+    <div class="modal-backdrop" data-close="recipe-form-modal"></div>
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Recipe editor</p>
+          <h2 id="recipe-form-title">Add New Recipe</h2>
+        </div>
+        <button class="modal-close" type="button" data-close="recipe-form-modal" aria-label="Close recipe editor">&times;</button>
+      </div>
+      <form id="recipe-form" novalidate>
+        <div class="form-grid">
+          <label class="field field-wide">
+            <span>Recipe title</span>
+            <input id="recipe-title" name="title" type="text" maxlength="120" required>
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <select id="recipe-category" name="category" required>
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Dessert">Dessert</option>
+              <option value="Snack">Snack</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Base servings</span>
+            <input id="recipe-servings" name="baseServings" type="number" min="1" step="1" required>
+          </label>
+          <label class="field">
+            <span>Prep time (mins)</span>
+            <input id="recipe-prep" name="prepMinutes" type="number" min="0" step="1" required>
+          </label>
+          <label class="field">
+            <span>Cook time (mins)</span>
+            <input id="recipe-cook" name="cookMinutes" type="number" min="0" step="1" required>
+          </label>
+        </div>
+
+        <fieldset class="form-section">
+          <legend>Ingredients</legend>
+          <p class="field-help">Use decimals or fractions such as 0.5 or 1/2.</p>
+          <div id="ingredient-rows" class="dynamic-rows"></div>
+          <button id="add-ingredient-button" class="secondary-button" type="button">Add Ingredient</button>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Step-by-Step Instructions</legend>
+          <div id="step-rows" class="dynamic-rows"></div>
+          <button id="add-step-button" class="secondary-button" type="button">Add Step</button>
+        </fieldset>
+
+        <label class="field field-wide">
+          <span>Notes (optional)</span>
+          <textarea id="recipe-notes" name="notes" rows="4" maxlength="2000"></textarea>
+        </label>
+
+        <p id="recipe-form-error" class="form-error" role="alert" hidden></p>
+        <div class="modal-footer">
+          <button class="secondary-button" type="button" data-close="recipe-form-modal">Cancel</button>
+          <button class="primary-button" type="submit">Save Recipe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="recipe-detail-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="modal-backdrop" data-close="recipe-detail-modal"></div>
+    <div class="modal-panel modal-panel-wide recipe-detail-panel">
+      <div class="modal-header detail-actions">
+        <div>
+          <p class="eyebrow">Recipe detail</p>
+          <h2 id="detail-title"></h2>
+        </div>
+        <button class="modal-close" type="button" data-close="recipe-detail-modal" aria-label="Close recipe detail">&times;</button>
+      </div>
+      <div id="detail-content"></div>
+      <div class="modal-footer detail-actions">
+        <button id="detail-edit-button" class="secondary-button" type="button">Edit Recipe</button>
+        <button id="detail-delete-button" class="danger-button" type="button">Delete Recipe</button>
+        <button id="detail-print-button" class="secondary-button" type="button">Print Recipe Card</button>
+        <button id="detail-save-scaled-button" class="primary-button" type="button">Save Scaled Version</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="import-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="import-title" hidden>
+    <div class="modal-backdrop" data-close="import-modal"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Data ownership</p>
+          <h2 id="import-title">Import JSON Backup</h2>
+        </div>
+        <button class="modal-close" type="button" data-close="import-modal" aria-label="Close import dialog">&times;</button>
+      </div>
+      <form id="import-form">
+        <label class="field">
+          <span>Backup file</span>
+          <input id="import-file" type="file" accept=".json,application/json" required>
+        </label>
+        <fieldset class="form-section">
+          <legend>Recipe import mode</legend>
+          <label class="radio-option"><input type="radio" name="import-mode" value="merge" checked> Merge with existing recipes</label>
+          <label class="radio-option"><input type="radio" name="import-mode" value="replace"> Replace existing recipes</label>
+        </fieldset>
+        <p id="import-error" class="form-error" role="alert" hidden></p>
+        <div class="modal-footer">
+          <button class="secondary-button" type="button" data-close="import-modal">Cancel</button>
+          <button class="primary-button" type="submit">Import Backup</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>This application requires JavaScript to run locally in your browser.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>

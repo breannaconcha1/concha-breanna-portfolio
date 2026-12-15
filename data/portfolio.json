@@ -1,0 +1,59 @@
+{
+  "personalInfo": {
+    "fullName": "Breanna C. Concha",
+    "title": "4th Year BSIT Student | Aspiring Web Developer & UI/UX Designer",
+    "tagline": "Building thoughtful, user-friendly web applications that solve real-world problems through code.",
+    "profileImage": "images/personal picture.jpg",
+    "profileImageDark": "images/personal picture night mode.jpeg",
+    "aboutMe": "I’m a fourth-year Bachelor of Science in Information Technology student who enjoys turning practical needs into clear, accessible digital experiences. I’m especially interested in frontend development, database-backed applications, and user-centered design. After graduation, I hope to grow as a web developer and contribute to products that make everyday tasks easier.",
+    "email": "breannaconcha1@gmail.com",
+    "location": "Philippines"
+  },
+  "socialLinks": [
+    {"platform": "GitHub", "url": "https://github.com/breannaconcha1", "iconText": "GH"},
+    {"platform": "LinkedIn", "url": "https://www.linkedin.com/in/breanna-concha-7a397a346/", "iconText": "in"},
+    {"platform": "Facebook", "url": "https://www.facebook.com/breanna.concha.16?mibextid=wwXIfr&rdid=6Cg2cUn5oLttMZKw&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1NWoLV3ZPR%2F%3Fmibextid%3DwwXIfr", "iconText": "f"}
+  ],
+  "skills": [
+    {"category": "Frontend Development", "items": ["HTML5", "CSS3", "JavaScript (ES6+)", "Responsive Web Design", "UI/UX Prototyping"]},
+    {"category": "Backend & Database", "items": ["Python", "PHP", "SQL / PostgreSQL", "REST APIs"]},
+    {"category": "Tools & Workflow", "items": ["Git & GitHub", "VS Code", "Figma", "Postman"]}
+  ],
+  "projects": [
+    {
+      "title": "Outpatient Department Management System with EMR",
+      "description": "Web-based OPD management system that centralizes patient registration, queuing, consultations, and laboratory results. It improves workflow efficiency and coordination through role-based access for hospital personnel.",
+      "image": "images/queing system.jpg",
+      "technologies": ["Vue", "TypeScript", "PLpgSQL", "SCSS", "HTML"],
+      "category": "Thesis",
+      "url": "https://opd-emr-system.vercel.app",
+      "linkText": "Open OPD EMR System"
+    },
+    {
+      "title": "Recipe & Meal Planner",
+      "description": "A private, zero-backend recipe book with serving scaling, a weekly meal planner, grocery list, JSON backups, and printable recipe cards.",
+      "image": "images/recipe-planner-preview.png",
+      "technologies": ["HTML5", "CSS3", "JavaScript", "localStorage"],
+      "category": "Web App",
+      "url": "recipe-planner/",
+      "linkText": "Open Recipe Planner"
+    },
+    {
+      "title": "Memora Study App",
+      "description": "A client-side study dashboard for creating flashcard decks, importing cards, tracking mastery progress, and studying with spaced review.",
+      "image": "images/memora-preview.png",
+      "technologies": ["HTML5", "CSS3", "JavaScript", "localStorage"],
+      "category": "Web App",
+      "url": "https://breannaconcha1.github.io/memora-study-app/",
+      "linkText": "Open Memora"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Caraga State University",
+      "program": "Bachelor of Science in Information Technology (BSIT)",
+      "year": "2023 – Present · 4th Year Standing",
+      "description": "Relevant coursework includes Web Systems & Technologies, Database Management Systems, Software Engineering, and Human-Computer Interaction. Current capstone work focuses on tracking course outcomes and student mastery."
+    }
+  ]
+}
