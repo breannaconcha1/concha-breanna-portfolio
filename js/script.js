@@ -132,9 +132,9 @@ function renderProjects(projectList) {
     const technologies = makeElement("ul", "project-technologies");
     project.technologies.forEach((technology) => technologies.append(makeElement("li", "technology-tag", technology)));
     content.append(meta, title, description, technologies);
-    if (project.url) {
+    if (project.link) {
       const projectLink = makeElement("a", "button-link button-link-outline", project.linkText || "View project");
-      projectLink.href = project.url;
+      projectLink.href = project.link;
       content.append(projectLink);
     }
     article.append(visual, content);
