@@ -39,5 +39,5 @@ To publish, push this folder to your repository and enable GitHub Pages for the 
 
 ## Deployed Screenshots
 
-- [Desktop view](screenshots/desktop.png)
+- [Desktop view](screenshots/desktop-view.png)
 - [Mobile view](screenshots/mobile.png)
