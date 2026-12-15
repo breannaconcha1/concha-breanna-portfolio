@@ -30,15 +30,6 @@
       "linkText": "Open OPD EMR System"
     },
     {
-      "title": "Recipe & Meal Planner",
-      "description": "A private, zero-backend recipe book with serving scaling, a weekly meal planner, grocery list, JSON backups, and printable recipe cards.",
-      "image": "images/recipe-planner-preview.png",
-      "technologies": ["HTML5", "CSS3", "JavaScript", "localStorage"],
-      "category": "Web App",
-      "link": "recipe-planner/",
-      "linkText": "Open Recipe Planner"
-    },
-    {
       "title": "Memora Study App",
       "description": "A client-side study dashboard for creating flashcard decks, importing cards, tracking mastery progress, and studying with spaced review.",
       "image": "images/memora-preview.png",
